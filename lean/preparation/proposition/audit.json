@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty independent set contributes 1 and higher sizes contribute 0.",
+      "clause": "independence-polynomial",
+      "conclusion": "The resulting polynomial equals the independent-set generating polynomial from §1.",
+      "definitions": "The cardinality of G.indepSetFinset r gives s_r(G) and Polynomial.C makes it a real coefficient.",
+      "dependencies": "Mathlib SimpleGraph.indepSetFinset and the real polynomial operations.",
+      "hypotheses": "The graph is finite, simple and undirected by its type.",
+      "nonvacuity": "For a one-vertex graph the polynomial is 1 + x.",
+      "quantifiers": "For each labelled graph on Fin n and each independent-set size from 0 to n.",
+      "scope_and_credit": "The polynomial definition in §1 on printed pp. 1–2 applies to all trees in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. The interval depends on G.",
+      "clause": "weak-order",
+      "conclusion": "The polynomial of G is at most the polynomial of H throughout this interval.",
+      "definitions": "IsGreatest picks the greatest real zero of the left graph’s polynomial.",
+      "dependencies": "IsGreatest, Set.Icc and polynomial evaluation.",
+      "hypotheses": "A nonempty tree has a largest real independence root as in the paper’s Theorem 1 and §3.",
+      "nonvacuity": "The constant coefficient is 1 and both evaluations are 1 at 0.",
+      "quantifiers": "For every real x in the closed interval from the left graph’s greatest real root to 0.",
+      "scope_and_credit": "This is Mohammad Reza Oboudi’s order in arXiv:1303.3222v1, §3, pp. 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct labelings and non-isomorphic trees with the same polynomial cannot form a strict pair.",
+      "clause": "strict-order",
+      "conclusion": "Equal independence polynomials represent the same element of the poset.",
+      "definitions": "Strict comparison combines the weak order with polynomial inequality.",
+      "dependencies": "The weak order and polynomial equality over ℝ.",
+      "hypotheses": "The weak comparison uses the left tree’s root and both trees have the same n.",
+      "nonvacuity": "For the six-vertex witness the five polynomials are distinct.",
+      "quantifiers": "For every pair of trees in the same vertex order.",
+      "scope_and_credit": "§3 explicitly defines strictness by distinct polynomials. Theorem 3 establishes the quotient poset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every tree is nonempty, so there is no witness at n = 0. A single tree forms a singleton chain.",
+      "clause": "tree-chain",
+      "conclusion": "The list represents a decreasing chain of independence-equivalence classes.",
+      "definitions": "G.IsTree gives a connected acyclic simple graph. List.Pairwise uses the strict order.",
+      "dependencies": "Mathlib SimpleGraph.IsTree and List.Pairwise. Theorem 3 gives transitivity on the quotient.",
+      "hypotheses": "The common vertex type fixes order n and every member satisfies IsTree.",
+      "nonvacuity": "Every finite tree can be labelled by Fin n and every finite strict chain can be listed in this order.",
+      "quantifiers": "Every finite nonempty ordered list of trees on Fin n is eligible when each earlier entry strictly precedes each later one.",
+      "scope_and_credit": "Conjecture 2 and Remark 4 quantify chains of all equal-order trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality keeps the literal positive-order scope and avoids truncated natural subtraction.",
+      "clause": "length-bound",
+      "conclusion": "trees.length + 2 ≤ n is the rearranged integer inequality ℓ ≤ n − 2.",
+      "definitions": "List.length counts elements as in Remark 4.",
+      "dependencies": "Only the frozen definitions and natural-number length arithmetic enter the proposition.",
+      "hypotheses": "The list is a strict nonempty chain of order-n trees.",
+      "nonvacuity": "A six-vertex chain of five elements from Theorems 9–10 and Corollary 1 violates the bound of four.",
+      "quantifiers": "For every natural n and every list satisfying oboudiTreeChain.",
+      "scope_and_credit": "Mohammad Reza Oboudi, Conjecture 2 and Remark 4, arXiv:1303.3222v1, p. 9. The original proposition is registered in its positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd889a17eb05dce11ffe3332cc1b816d04d4b78981a4155b9e5e604a2b0cd949",
+  "repository": "lean4human/L4H-20261208-224417-07D9-OboudiTreeChainLengthConjecture",
+  "reviewer_operation": "site-review-_l5X3GpBvblfM07DCJ0744WAAl0vfTLfRE_uaRyx_vQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed manuscript and Conjecture 2 specify all equal-order trees, the strict order and a single upper bound on chain elements. The five clauses account for the polynomial, weak order, strictness, tree-chain domain and length bound. Remark 4 restates the same bound. Theorem 10(1) already supplies the lower-bound chain when n ≥ 3. Theorem 10(2), the n = 6 case of the proof of Theorem 9, and the path equality condition of Corollary 1 together refute the upper bound.",
+  "source_digest": "4427dd09767d873428378eae457c5d20012445faac6eec52208c57d12b5cc3be",
+  "target_id": "proposition"
+}

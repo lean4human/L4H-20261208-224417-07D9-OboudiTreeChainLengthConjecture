@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $I(G,x)=\\sum_{j=0}^n s_j(G)x^j$, where $s_j(G)$ counts independent vertex sets of size $j$.",
+      "id": "independence-polynomial",
+      "lean_fragment": "noncomputable def oboudiIndependencePolynomial {n : ℕ}\n    (G : SimpleGraph (Fin n)) : Polynomial ℝ := by\n  classical\n  exact ∑ r ∈ Finset.range (n + 1),\n    Polynomial.C ((G.indepSetFinset r).card : ℝ) * Polynomial.X ^ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper defines $G\\succeq H$ by $I(G,x)\\le I(H,x)$ for every $x\\in[\\xi(G),0]$",
+      "id": "weak-order",
+      "lean_fragment": "def oboudiGraphGe {n : ℕ} (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ ξ : ℝ,\n    IsGreatest {x : ℝ | (oboudiIndependencePolynomial G).eval x = 0} ξ ∧\n      ∀ x ∈ Set.Icc ξ 0,\n        (oboudiIndependencePolynomial G).eval x ≤\n          (oboudiIndependencePolynomial H).eval x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $G\\succ H$ by $G\\succeq H$ and $I(G,\\cdot)\\ne I(H,\\cdot)$.",
+      "id": "strict-order",
+      "lean_fragment": "def oboudiGraphGt {n : ℕ} (G H : SimpleGraph (Fin n)) : Prop :=\n  oboudiGraphGe G H ∧\n    oboudiIndependencePolynomial G ≠ oboudiIndependencePolynomial H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, let $\\mathcal T_n$ consist of all trees on $n$ vertices in Oboudi’s independence-polynomial order. Must every strict chain",
+      "id": "tree-chain",
+      "lean_fragment": "def oboudiTreeChain {n : ℕ} (trees : List (SimpleGraph (Fin n))) : Prop :=\n  trees ≠ [] ∧ (∀ G ∈ trees, G.IsTree) ∧ trees.Pairwise oboudiGraphGt",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfy $\\ell\\le n-2$?",
+      "id": "length-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (trees : List (SimpleGraph (Fin n))),\n    oboudiTreeChain trees → trees.length + 2 ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-339896fe74213d4520265ff91fce825ddab2ae20",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the universal upper bound in the original direction on finite simple trees. Theorems 9–10 and Corollary 1 give a six-vertex chain with five elements.",
+      "credit": "Mohammad Reza Oboudi, arXiv:1303.3222v1 (2013), §4, p. 9, Conjecture 2 and Remark 4. The order is defined in §3, pp. 3–4.",
+      "motivation": "Oboudi’s degree-indexed chain provides a lower bound of n − 2 for n ≥ 3. Conjecture 2 asks whether that length bounds every chain.",
+      "statement": "For a positive integer $n$, let $\\mathcal T_n$ consist of all trees on $n$ vertices in Oboudi’s independence-polynomial order. Must every strict chain\n$$\nT_1\\succ T_2\\succ\\cdots\\succ T_\\ell\\qquad (T_i\\in\\mathcal T_n,\\ \\ell\\ge 1)\n$$\nsatisfy $\\ell\\le n-2$?",
+      "title": "Oboudi’s Conjecture 2 on chain length in the independence-polynomial order of trees"
+    },
+    "zh": {
+      "contribution": "Lean 按原方向陈述所有同阶有限简单树的链长上界。原文定理 9、10 与推论 1 合起来给出含五个元素的六顶点树链。",
+      "credit": "Mohammad Reza Oboudi，arXiv:1303.3222v1（2013），第 4 节第 9 页猜想 2 及注 4。偏序定义见第 3 节第 3–4 页。",
+      "motivation": "Oboudi 按最大度构造的链在 n ≥ 3 时给出 n − 2 的下界。猜想 2 询问这一长度是否也是任意链的上界。",
+      "statement": "任取正整数 $n$，令 $\\mathcal T_n$ 为 Oboudi 独立多项式偏序中所有具有 $n$ 个顶点的树。任一严格链\n$$\nT_1\\succ T_2\\succ\\cdots\\succ T_\\ell\\qquad (T_i\\in\\mathcal T_n,\\ \\ell\\ge 1)\n$$\n是否都满足 $\\ell\\le n-2$？",
+      "title": "Oboudi 猜想 2 关于树的独立多项式偏序的链长上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-224417-07D9-OboudiTreeChainLengthConjecture",
+  "review_scope": {
+    "boundary_cases": "Connectedness supplies vertex nonemptiness, so n = 0 contributes no chains. The literal positive-order reading admits singleton chains at n = 1 and n = 2. The six-vertex counterexample also lies in the range n ≥ 3.",
+    "correspondence": {
+      "conclusion": "The number of elements is at most n − 2, expressed as list length plus 2 at most n.",
+      "correspondence": "Label each order-n tree by Fin n and choose one representative of each independence-equivalence class. Transitivity from Theorem 3 justifies the pairwise formulation.",
+      "definitions": "The independent-set polynomial uses counts by cardinality. Oboudi’s order uses the left graph’s greatest real zero, and its strict part requires polynomial inequality.",
+      "hypotheses": "Every member is an order-n finite simple tree and the nonempty list is strictly decreasing.",
+      "reviewer": "site-review-_l5X3GpBvblfM07DCJ0744WAAl0vfTLfRE_uaRyx_vQ",
+      "scope": "The source is the 2013 v1 chain upper bound on all equal-order trees, with no restriction on their maximum degree.",
+      "source_statement": "ArXiv:1303.3222v1, §4, printed p. 9, Conjecture 2 with the definition of chain length in Remark 4."
+    },
+    "dependencies": "Mathlib v4.35.0 environment at 56a005855ea17e0b0958f73ec801ae140b0a1679. The target elaborates using the frozen imports.",
+    "domains": "Natural vertex count, labelled simple undirected graphs on Fin n, nonempty lists and real polynomial evaluation.",
+    "nonvacuity": "For every n ≥ 1 a path supplies a tree. At n = 6 the original results, also checked directly by independent-set counts, give H₆,₅ ≻ H₆,₄ ≻ H₆,₃ ≻ T(2,3,3) ≻ P₆.",
+    "preparer": "site-publication-339896fe74213d4520265ff91fce825ddab2ae20",
+    "reviewer": "site-review-_l5X3GpBvblfM07DCJ0744WAAl0vfTLfRE_uaRyx_vQ",
+    "source_sha256": "4427dd09767d873428378eae457c5d20012445faac6eec52208c57d12b5cc3be",
+    "target_digest": "a09714a7a167583388031fbaaff268a26fe15e0d605d73859d3d2f4b6133ef6f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Oboudi"
+    ],
+    "locator": "§4, printed and PDF p. 9, Conjecture 2 and the preceding Remark 4. The graph order is defined in §3, printed pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Oboudi posed the bound in Conjecture 2 and gave an attaining chain for n ≥ 3 in Theorem 10(1) and Remark 4. Theorem 10(2) at n = 6, the n = 6 case in the proof of Theorem 9, and the path equality case of Corollary 1 together give H₆,₅ ≻ H₆,₄ ≻ H₆,₃ ≻ T(2,3,3) ≻ P₆. The chain has five elements, so these results refute the proposed upper bound of four at n = 6.",
+    "revision": "339896fe74213d4520265ff91fce825ddab2ae20",
+    "sha256": "4427dd09767d873428378eae457c5d20012445faac6eec52208c57d12b5cc3be"
+  },
+  "source_digest": "4427dd09767d873428378eae457c5d20012445faac6eec52208c57d12b5cc3be",
+  "sources": {
+    "README.md": {
+      "sha256": "4427dd09767d873428378eae457c5d20012445faac6eec52208c57d12b5cc3be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.List.Pairwise\nimport Mathlib.Topology.Algebra.Polynomial\n\nopen scoped BigOperators Polynomial\n\n/-- The coefficient of degree `r` counts the independent sets of size `r`. -/\nnoncomputable def oboudiIndependencePolynomial {n : ℕ}\n    (G : SimpleGraph (Fin n)) : Polynomial ℝ := by\n  classical\n  exact ∑ r ∈ Finset.range (n + 1),\n    Polynomial.C ((G.indepSetFinset r).card : ℝ) * Polynomial.X ^ r\n\n/-- Oboudi's weak order, evaluated on the interval from the first graph's greatest root. -/\ndef oboudiGraphGe {n : ℕ} (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ ξ : ℝ,\n    IsGreatest {x : ℝ | (oboudiIndependencePolynomial G).eval x = 0} ξ ∧\n      ∀ x ∈ Set.Icc ξ 0,\n        (oboudiIndependencePolynomial G).eval x ≤\n          (oboudiIndependencePolynomial H).eval x\n\n/-- Strict comparison on independence-equivalence classes. -/\ndef oboudiGraphGt {n : ℕ} (G H : SimpleGraph (Fin n)) : Prop :=\n  oboudiGraphGe G H ∧\n    oboudiIndependencePolynomial G ≠ oboudiIndependencePolynomial H\n\n/-- A decreasing chain of trees represented by labelled graphs on `Fin n`. -/\ndef oboudiTreeChain {n : ℕ} (trees : List (SimpleGraph (Fin n))) : Prop :=\n  trees ≠ [] ∧ (∀ G ∈ trees, G.IsTree) ∧ trees.Pairwise oboudiGraphGt\n\n/-- Oboudi's Conjecture 2, arXiv:1303.3222v1, p. 9. Moving the 2 to the left\nexpresses the bound without truncated subtraction at small orders. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (trees : List (SimpleGraph (Fin n))),\n    oboudiTreeChain trees → trees.length + 2 ≤ n\n",
+    "state": "preparing",
+    "target_digest": "a09714a7a167583388031fbaaff268a26fe15e0d605d73859d3d2f4b6133ef6f"
+  },
+  "target_id": "proposition"
+}
