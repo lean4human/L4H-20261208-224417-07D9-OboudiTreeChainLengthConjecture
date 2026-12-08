@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-224417-07D9-OboudiTreeChainLengthConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\mathcal T_n$ consist of all trees on $n$ vertices in Oboudi’s independence-polynomial order. Must every strict chain\n$$\nT_1\\succ T_2\\succ\\cdots\\succ T_\\ell\\qquad (T_i\\in\\mathcal T_n,\\ \\ell\\ge 1)\n$$\nsatisfy $\\ell\\le n-2$?",
+          "title": "Oboudi’s Conjecture 2 on chain length in the independence-polynomial order of trees",
+          "value": "The conjecture would identify the height of the order with the length $n-2$ of Oboudi’s chain through the degree-indexed trees $T_{n,k}$. The five-element chain on six vertices shows that the height can exceed this length."
+        },
+        "zh": {
+          "statement": "任取正整数 $n$，令 $\\mathcal T_n$ 为 Oboudi 独立多项式偏序中所有具有 $n$ 个顶点的树。任一严格链\n$$\nT_1\\succ T_2\\succ\\cdots\\succ T_\\ell\\qquad (T_i\\in\\mathcal T_n,\\ \\ell\\ge 1)\n$$\n是否都满足 $\\ell\\le n-2$？",
+          "title": "Oboudi 猜想 2 关于树的独立多项式偏序的链长上界",
+          "value": "若猜想成立，该偏序的高度就等于 Oboudi 以最大度为指标的树 $T_{n,k}$ 所构成的链长 $n-2$。六顶点树的五元素链表明高度可以超过这一长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Oboudi"
+        ],
+        "locator": "§4, printed and PDF p. 9, Conjecture 2 and the preceding Remark 4. The graph order is defined in §3, printed pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Oboudi posed the bound in Conjecture 2 and gave an attaining chain for n ≥ 3 in Theorem 10(1) and Remark 4. Theorem 10(2) at n = 6, the n = 6 case in the proof of Theorem 9, and the path equality case of Corollary 1 together give H₆,₅ ≻ H₆,₄ ≻ H₆,₃ ≻ T(2,3,3) ≻ P₆. The chain has five elements, so these results refute the proposed upper bound of four at n = 6.",
+        "revision": "339896fe74213d4520265ff91fce825ddab2ae20",
+        "sha256": "4427dd09767d873428378eae457c5d20012445faac6eec52208c57d12b5cc3be"
+      },
+      "state": "preparing",
+      "target_digest": "a09714a7a167583388031fbaaff268a26fe15e0d605d73859d3d2f4b6133ef6f"
+    }
+  }
 }
