@@ -24,6 +24,30 @@
           "value": "若猜想成立，该偏序的高度就等于 Oboudi 以最大度为指标的树 $T_{n,k}$ 所构成的链长 $n-2$。六顶点树的五元素链表明高度可以超过这一长度。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness supplies vertex nonemptiness, so n = 0 contributes no chains. The literal positive-order reading admits singleton chains at n = 1 and n = 2. The six-vertex counterexample also lies in the range n ≥ 3.",
+        "correspondence": {
+          "conclusion": "The number of elements is at most n − 2, expressed as list length plus 2 at most n.",
+          "correspondence": "Label each order-n tree by Fin n and choose one representative of each independence-equivalence class. Transitivity from Theorem 3 justifies the pairwise formulation.",
+          "definitions": "The independent-set polynomial uses counts by cardinality. Oboudi’s order uses the left graph’s greatest real zero, and its strict part requires polynomial inequality.",
+          "hypotheses": "Every member is an order-n finite simple tree and the nonempty list is strictly decreasing.",
+          "reviewer": "site-review-_l5X3GpBvblfM07DCJ0744WAAl0vfTLfRE_uaRyx_vQ",
+          "scope": "The source is the 2013 v1 chain upper bound on all equal-order trees, with no restriction on their maximum degree.",
+          "source_statement": "ArXiv:1303.3222v1, §4, printed p. 9, Conjecture 2 with the definition of chain length in Remark 4."
+        },
+        "dependencies": "Mathlib v4.35.0 environment at 56a005855ea17e0b0958f73ec801ae140b0a1679. The target elaborates using the frozen imports.",
+        "domains": "Natural vertex count, labelled simple undirected graphs on Fin n, nonempty lists and real polynomial evaluation.",
+        "evidence": {
+          "audit_sha256": "04de9499c2ffb27fd23ea3bd560e4c7a3701a601e6673cf72fd7b6e32c0ca32f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd889a17eb05dce11ffe3332cc1b816d04d4b78981a4155b9e5e604a2b0cd949"
+        },
+        "nonvacuity": "For every n ≥ 1 a path supplies a tree. At n = 6 the original results, also checked directly by independent-set counts, give H₆,₅ ≻ H₆,₄ ≻ H₆,₃ ≻ T(2,3,3) ≻ P₆.",
+        "preparer": "site-publication-339896fe74213d4520265ff91fce825ddab2ae20",
+        "reviewer": "site-review-_l5X3GpBvblfM07DCJ0744WAAl0vfTLfRE_uaRyx_vQ",
+        "source_sha256": "4427dd09767d873428378eae457c5d20012445faac6eec52208c57d12b5cc3be",
+        "target_digest": "a09714a7a167583388031fbaaff268a26fe15e0d605d73859d3d2f4b6133ef6f"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Oboudi"
@@ -34,7 +58,7 @@
         "revision": "339896fe74213d4520265ff91fce825ddab2ae20",
         "sha256": "4427dd09767d873428378eae457c5d20012445faac6eec52208c57d12b5cc3be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a09714a7a167583388031fbaaff268a26fe15e0d605d73859d3d2f4b6133ef6f"
     }
   }
